@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-devops
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: python-devops
+  template:
+    metadata:
+      labels:
+        app: python-devops
+    spec:
+      containers:
+      - name: python-container
+        image: python-devops-pro
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
