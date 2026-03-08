@@ -1,10 +1,26 @@
-from flask import Flask
+from flask import Flask, render_template, request, redirect, url_for
 
-app=Flask(__name__)
-@app.route("/")
-def home():
-    return "Hello Welocome to My first devops project"
+app = Flask(__name__)
 
-if __name__=="__main__":
+USERNAME = "admin"
+PASSWORD = "1234"
 
-    app.run(host="0.0.0.0",port=5000)
+@app.route("/", methods=["GET","POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        if username == USERNAME and password == PASSWORD:
+            return redirect(url_for("dashboard"))
+        else:
+            return "Invalid Login"
+
+    return render_template("login.html")
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
